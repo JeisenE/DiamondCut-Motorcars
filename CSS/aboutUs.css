@@ -1,0 +1,436 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: black;
+    color: white;
+    margin: 0;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #000000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+}
+
+
+.logo {
+    width: 60px;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    margin-right: 20px;
+}
+
+.navbar ul li {
+    margin: 0 10px;
+    position: relative;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: aliceblue;
+    text-transform: uppercase;
+    font-size: 14px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li::after {
+    content: '';
+    height: 3px;
+    width: 0;
+    background-color: #ffd700;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.5s ease;
+}
+
+.navbar ul li:hover::after {
+    width: 100%;
+}
+
+.navbar ul li:hover a {
+    color: #ffd700;
+}
+
+.dropdown {
+    position: relative;
+    margin: 0 10px;
+    color: aliceblue;
+    text-transform: uppercase;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.dropdown .left-icon,
+.dropdown .right-icon {
+    position: relative;
+    display: inline-block;
+    width: 13px;
+    height: 3px;
+    background: white;
+    transition: transform 0.5s;
+}
+
+.dropdown .left-icon {
+    left: 7px;
+    transform: rotate(45deg);
+}
+
+.dropdown.active .left-icon {
+    transform: rotate(135deg);
+}
+
+.dropdown .right-icon {
+    transform: rotate(-45deg);
+}
+
+.dropdown.active .right-icon {
+    transform: rotate(-135deg);
+}
+
+.dropdown .items {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 150px;
+    background: black;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0.5s, opacity 0.5s ease;
+    opacity: 0;
+    z-index: 1;
+}
+
+.dropdown.active .items {
+    visibility: visible;
+    opacity: 1;
+}
+
+.dropdown .items a {
+    display: block;
+    font-size: 14px;
+    background: black;
+    color: aliceblue;
+    text-decoration: none;
+    padding: 10px;
+    transition: color 0.5s, background-color 0.5s;
+    transition-delay: calc(60ms * var(--i));
+}
+
+.dropdown .items a:hover {
+    color: #ffd700;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown .items a span {
+    display: none;
+}
+
+.about-us {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 70px;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1400px;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+.container .img {
+    flex: 2;
+    margin: 20px;
+}
+
+.container .img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    max-height: 400px;
+}
+
+.container .text {
+    flex: 1;
+    margin: 20px;
+}
+
+.container .text h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.container .text p {
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.container2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1400px;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+.container2 .text,
+.container2 .img {
+    flex: 1;
+    margin: 20px;
+}
+
+.container2 .img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container2 .img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    max-height: 400px;
+}
+
+.container2 .text h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.container2 .text p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.vision-mission {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding: 20px;
+    max-width: 1400px;
+    margin: auto;
+    gap: 40px;
+}
+
+.vision-mission .text {
+    flex: 1;
+    margin: 20px;
+}
+
+.vision-mission .text h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.vision-mission .text p {
+    font-size: 1.2em;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.footer {
+    width: 100%;
+    padding: 20px; 
+    padding-left: 20px;
+    text-align: left;
+    background-color: black;
+    color: white;
+    margin-top: 200px;
+    z-index: 1000;
+    font-size: 14px;
+}
+.navbar ul.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    z-index: 1;
+    padding: 10px 0;
+}
+
+.navbar ul.active li {
+    margin: 5px 0;
+}
+
+.navbar ul.active li a {
+    color: white;
+    padding: 10px;
+    display: block;
+    text-align: center;
+}
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.burger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+}
+
+.navbar ul.navbar-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    z-index: 1;
+    padding: 10px 0;
+}
+
+.navbar ul.navbar-links.active li {
+    margin: 5px 0;
+}
+
+.navbar ul.navbar-links.active li a {
+    color: white;
+    padding: 10px;
+    display: block;
+    text-align: left;
+}
+
+.sosmed {
+    text-align: center;
+    padding: 20px;
+}
+
+.sosmed h2 {
+    margin-bottom: 20px;
+}
+
+.sosmed a {
+    margin: 0 10px;
+    display: inline-block;
+}
+
+.sosmed img {
+    width: 40px; 
+    height: 40px;
+    transition: filter 0.3s ease;
+}
+
+::-webkit-scrollbar {
+    width: 0px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: white;
+}
+@media only screen and (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+    }
+    
+    .logo {
+        width: 60px;
+    }
+    
+    .navbar ul {
+        margin-right: 10px; 
+    }
+    
+    .navbar ul li {
+        margin: 0 5px;
+    }
+    
+    .navbar ul li a {
+        font-size: 12px;
+    }
+    
+    .content h1 {
+        font-size: 36px; 
+    }
+
+    .content h2 {
+        font-size: 18px; 
+    }
+
+    .list {
+        margin-top: 5vh; 
+    }
+
+    .sold-car {
+        min-width: auto; 
+    }
+
+    .wrapper i {
+        height: 40px;
+        width: 40px;
+        font-size: 1rem; 
+    }
+
+    .wrapper i#left,
+    .wrapper i#right {
+        left: 5px; 
+        right: 5px; 
+    }
+
+    .footer {
+        font-size: 12px; 
+        padding-left: 10px; 
+        margin-top: 100px; 
+    }
+    .navbar ul.navbar-links {
+        display: none;
+    }
+
+    .burger-menu {
+        display: block;
+    }
+
+    .content {
+        padding-top: 120px; 
+    }
+}

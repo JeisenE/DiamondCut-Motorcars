@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/login.css">
+    <title>Log in Page</title>
+</head>
+<body>
+    <div class="navbar">
+        <img src="../assets/Logo.png" alt="logo" class="logo">
+        <div class="burger-menu" id="burger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="navbar-links" id="navbar-links">
+            <li><a href="#" id="home-link">Home</a></li>
+            <div class="dropdown">
+                Cars
+                <span class="left-icon"></span>
+                <span class="right-icon"></span>
+                <div class="items">
+                    <a href="#" style="--i:1" id="usedCars-link"><span></span>Used Cars</a>
+                    <a href="#" style="--i:2" id="newCars-link"><span></span>New Cars</a>
+                </div>
+            </div>
+            <li><a href="#" id="showroom-link">Showroom</a></li>
+            <li><a href="#" id="aboutUs-link">About Us</a></li>
+            <li><a href="#" id="login-link">Login</a></li>
+        </ul>
+    </div>
+
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form action="">
+                <h1>Create Account</h1>
+                <div class="social-icons"></div>
+                <input type="text" placeholder="Username" id="Username">
+                <input type="text" placeholder="Email" id="Email">
+                <input type="text" placeholder="Phone Number" id="PhoneNumber">
+                <input type="password" placeholder="Password" id="Password">
+                <input type="password" placeholder="Confirm Password" id="ConfirmPassword">
+                <div class="box">
+                    <input type="checkbox" name="agreement" id="agreement">
+                    <label for="agreement">I agree to the terms and services</label>
+                </div>
+                <button type="button" onclick="validateRegistration()">Sign Up</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in">
+            <form action="">
+                <h1>Sign In</h1>
+                <span>or use your email account</span>
+                <input type="text" placeholder="Email" id="loginEmail">
+                <input type="password" placeholder="Password" id="loginPassword">
+                <a href="#" class="forgot-password">Forgot Your Password?</a>
+                <button type="button" onclick="validateLogin()">Sign In</button>
+            </form>
+        </div>
+        
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Already have an account?</h1>
+                    <p>Press this "SIGN IN" button</p>
+                    <button class="hidden" id="signIn" type="button">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Want to create an account?</h1>
+                    <p>Press this "SIGN UP" button</p>
+                    <button class="hidden" id="signUp" type="button">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 DiamondCut Motor | Designed by Jeisen Endrian</p>
+    </div>
+    <script src="../JS/stylelogin.js"></script>

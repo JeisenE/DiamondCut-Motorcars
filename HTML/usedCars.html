@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/useCars.css">
+    <title>New Cars</title>
+</head>
+<body>
+    <div class="navbar">
+        <img src="../assets/Logo.png" alt="logo" class="logo">
+        <div class="burger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <ul class="navbar-links">
+            <li><a href="#" id="home-link">Home</a></li>
+            <div class="dropdown">
+                Cars
+                <span class="left-icon"></span>
+                <span class="right-icon"></span>
+                <div class="items">
+                    <a href="#" style="--i:1" id="usedCars-link"><span></span>Used Cars</a>
+                    <a href="#" style="--i:2" id="newCars-link"><span></span>New Cars</a>
+                </div>
+            </div>
+            <li><a href="#" id="showroom-link">Showroom</a></li>
+            <li><a href="#" id="aboutUs-link">About Us</a></li>
+            <li><a href="#" id="login-link">Login</a></li>
+        </ul>
+    </div>
+
+
+    <div class="carousel-container">
+        <button class="carousel-control prev" onclick="prevSlide()"><</button>
+        <div class="carousel">
+            <ul class="filter" id="carousel">
+                <li class="slide">
+                    <button class="item" data-brand="All" id="all-button">
+                        <img src="../assets/all.png" alt="All">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Audi">
+                        <img src="../assets/audi.png" alt="Audi" id="Audi">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Porsche">
+                        <img src="../assets/Porsche.png" alt="Porsche">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Ferrari">
+                        <img src="../assets/ferrari.png" alt="Ferrari">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="RR">
+                        <img src="../assets/RRLo.png" alt="RR">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Maserati">
+                        <img src="../assets/Maserati.png" alt="Maserati">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="BMW">
+                        <img src="../assets/BMW.png" alt="BMW">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Mercedes">
+                        <img src="../assets/Mercedes.png" alt="Mercedes Benz">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Koenigsegg">
+                        <img src="../assets/Koenigsegg.png" alt="Koenigsegg">
+                    </button>
+                </li>
+                <li class="slide">
+                    <button class="item" data-brand="Aston Martin">
+                        <img src="../assets/Aston.png" alt="Aston Martin">
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <button class="carousel-control next" onclick="nextSlide()">></button>
+    </div>
+    <h2 class="center-heading">Used Cars</h2>
+    <div class="content" id="car-content">
+        
+        <div class="card" data-brand="BMW">
+            <div class="shape_smaller"></div>
+            <h2 class="title">BMW</h2>
+            <h3 class="subtitle">M4 COUPE</h3>
+            <img src="../assets/M4.png" alt="BMW M4 Coupe" class="img">
+            <h3 class="price">$60,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Nissan">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Nissan</h2>
+            <h3 class="subtitle">GTR R35</h3>
+            <img src="../assets/GTR.png" alt="Nissan GTR R35" class="img">
+            <h3 class="price">$90,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Audi">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Audi</h2>
+            <h3 class="subtitle">R8</h3>
+            <img src="../assets/R8.png" alt="Audi R8" class="img">
+            <h3 class="price">$100,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Mercedes">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Mercedes Benz</h2>
+            <h3 class="subtitle">AMG GT</h3>
+            <img src="../assets/AMGGT.png" alt="Mercedes Benz AMG GT" class="img">
+            <h3 class="price">$100,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Aston Martin">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Aston Martin</h2>
+            <h3 class="subtitle">Vantage</h3>
+            <img src="../assets/Vantage.png" alt="Aston Martin Vantage" class="img">
+            <h3 class="price">$110,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Porsche">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Porsche</h2>
+            <h3 class="subtitle">GT3RS</h3>
+            <img src="../assets/GT3.png" alt="Porsche GT3RS" class="img">
+            <h3 class="price">$180,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Maserati">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Maserati</h2>
+            <h3 class="subtitle">MC20</h3>
+            <img src="../assets/MC20.png" alt="Maserati MC20" class="img">
+            <h3 class="price">$180,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="RR">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Rolls Royce</h2>
+            <h3 class="subtitle">Ghost</h3>
+            <img src="../assets/ghost.png" alt="Rolls Royce Ghost" class="img">
+            <h3 class="price">$250,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+
+        <div class="card" data-brand="Ferrari">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Ferrari</h2>
+            <h3 class="subtitle">SF90 Spider</h3>
+            <img src="../assets/SF90.png" alt="Ferrari SF90 Spider" class="img">
+            <h3 class="price">$450,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+    
+        <div class="card" data-brand="Koenigsegg">
+            <div class="shape_smaller"></div>
+            <h2 class="title">Koenigsegg</h2>
+            <h3 class="subtitle">Agera</h3>
+            <img src="../assets/agera.png" alt="Koenigsegg Agera" class="img">
+            <h3 class="price">$1,800,000</h3>
+            <button class="button featured_button">
+                <img src="../assets/shop.jpg" alt="Shop">
+            </button>
+        </div>
+    </div>
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <p>Your order has been processed</p>
+            <button id="closeBtn" class="ok-button">OK</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 DiamondCut Motor | Designed by Jeisen Endrian</p>
+    </div>
+</body>
+<script src="../JS/usedCars.js"></script>
+</html>

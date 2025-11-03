@@ -1,0 +1,624 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+    color: white;
+    margin: 0;
+    height: 100vh;
+}
+
+.background {
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('../assets/Background.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 70px;
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #000000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+}
+
+
+.logo {
+    width: 60px;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    margin-right: 20px;
+}
+
+.navbar ul li {
+    margin: 0 10px;
+    position: relative;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: aliceblue;
+    text-transform: uppercase;
+    font-size: 14px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li::after {
+    content: '';
+    height: 3px;
+    width: 0;
+    background-color: #ffd700;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.5s ease;
+}
+
+.navbar ul li:hover::after {
+    width: 100%;
+}
+
+.navbar ul li:hover a {
+    color: #ffd700;
+}
+
+.dropdown {
+    position: relative;
+    margin: 0 10px;
+    color: aliceblue;
+    text-transform: uppercase;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    cursor: pointer;
+}
+
+.dropdown .left-icon, .dropdown .right-icon {
+    position: relative;
+    display: inline-block;
+    width: 13px;
+    height: 3px;
+    background: white;
+    transition: transform 0.5s;
+}
+
+.dropdown .left-icon {
+    left: 7px;
+    transform: rotate(45deg);
+}
+
+.dropdown.active .left-icon {
+    transform: rotate(135deg);
+}
+
+.dropdown .right-icon {
+    transform: rotate(-45deg);
+}
+
+.dropdown.active .right-icon {
+    transform: rotate(-135deg);
+}
+
+.dropdown .items {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 150px; 
+    background: black;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0.5s, opacity 0.5s ease;
+    opacity: 0;
+    z-index: 1;
+}
+
+.dropdown.active .items {
+    visibility: visible;
+    opacity: 1;
+}
+
+.dropdown .items a {
+    display: block;
+    font-size: 14px;
+    background: black;
+    color: aliceblue;
+    text-decoration: none;
+    padding: 10px;
+    transition: color 0.5s, background-color 0.5s;
+    transition-delay: calc(60ms * var(--i));
+}
+
+.dropdown .items a:hover {
+    color: #ffd700;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown .items a span {
+    display: none;
+}
+
+.content {
+    text-align: center;
+    color: white;
+    padding-top: 70px;
+}
+
+.content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.video-section {
+    display: none;
+    flex-direction: row; 
+    height: 100vh; 
+    background-color: black;
+    color: white;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    transition: transform 0.5s; 
+}
+
+.video-section.active {
+    display: flex; 
+    position: relative;
+}
+
+.video-container {
+    flex: 3; 
+    overflow: hidden;
+    position: relative;
+    height: 100%; 
+}
+
+.background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-container {
+    flex: 1; 
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    z-index: 1;
+    text-align: left;
+}
+
+.text-container.right {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.dots-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active {
+    background-color: white; 
+}
+
+
+@keyframes slide-out-left {
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes slide-out-right {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes slide-in-left {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-in-right {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.slide-out-left {
+    animation: slide-out-left 0.5s forwards;
+}
+
+.slide-out-right {
+    animation: slide-out-right 0.5s forwards;
+}
+
+.slide-in-left {
+    animation: slide-in-left 0.5s forwards;
+}
+
+.slide-in-right {
+    animation: slide-in-right 0.5s forwards;
+}
+
+.list {
+    margin-top: 10vh;
+    padding: 2vh 2vw;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% / 3) - 12px);
+    gap: 16px;
+    overflow-x: auto;
+    color: #000000;
+    box-sizing: border-box;
+}
+.list, .list * {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.dragging {
+    cursor: grabbing;
+}
+
+.sold-car {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 400px;
+    list-style: none;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    scroll-snap-align: start;
+}
+
+.images {
+    display: flex;
+    height: 150px;
+    align-items: center;
+}
+
+.images img {
+    width: 50%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.title {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 16px;
+}
+
+.title h1, .title h2 {
+    margin: 0;
+}
+
+.detail {
+    display: flex;
+    flex-direction: row;
+    margin-top: 8px;
+}
+
+.lc, .rc {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.lc p {
+    font-style: italic;
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 0;
+    background-color: white;
+    color: white;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    z-index: 10;
+}
+
+.wrapper i {
+    height: 50px;
+    width: 50px;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    font-size: 1.25rem;
+    transform: translateY(-50%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 2px solid white;
+    z-index: 11;
+}
+
+/* Hover state untuk tombol */
+.wrapper i:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.wrapper i:first-child {
+    left: -22px;
+}
+
+.wrapper i:last-child {
+    right: 22px;
+}
+
+.wrapper .list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% / 3) - 12px);
+    gap: 16px;
+    overflow-x: auto;
+    overflow: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: 0;
+}
+
+.wrapper i#left {
+    left: 10px; 
+    z-index: 4;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 2px solid white;
+}
+
+.wrapper i#right {
+    right: 10px; 
+    z-index: 4; 
+    background-color: rgba(0, 0, 0, 0.5); 
+    color: white; 
+    border: 2px solid white; 
+}
+
+.wrapper i#left:hover,
+.wrapper i#right:hover {
+    background-color: rgba(0, 0, 0, 0.7); 
+}
+
+
+.list::-webkit-scrollbar {
+    display: none;
+}
+.list .dragging.sold-car{
+    cursor: grab;
+    user-select: none;
+}
+
+.list.no-transition {
+    scroll-behavior: auto;
+}
+
+.list.dragging{
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+}
+
+.list .sold-car {
+    scroll-snap-align: start;
+    list-style: none;
+    background: rgb(255, 255, 255);
+} 
+
+::-webkit-scrollbar {
+    width: 0px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: white;
+}
+
+.footer {
+    width: 100%;
+    padding: 20px; 
+    padding-left: 20px;
+    text-align: left;
+    background-color: black;
+    color: white;
+    margin-top: 200px;
+    z-index: 1000;
+    font-size: 14px;
+}
+
+.navbar ul.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    z-index: 1;
+    padding: 10px 0;
+}
+
+.navbar ul.active li {
+    margin: 5px 0;
+}
+
+.navbar ul.active li a {
+    color: white;
+    padding: 10px;
+    display: block;
+    text-align: center;
+}
+.burger-menu {
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.burger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 5px 0;
+}
+
+.navbar ul.navbar-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    z-index: 1;
+    padding: 10px 0;
+}
+
+.navbar ul.navbar-links.active li {
+    margin: 5px 0;
+}
+
+.navbar ul.navbar-links.active li a {
+    color: white;
+    padding: 10px;
+    display: block;
+    text-align: left;
+}
+
+@media only screen and (max-width: 768px) {
+        .navbar {
+            padding: 10px 20px;
+        }
+    
+        .logo {
+            width: 60px;
+        }
+    
+        .navbar ul {
+            margin-right: 10px;
+        }
+    
+        .navbar ul li {
+            margin: 0 5px;
+        }
+    
+        .navbar ul li a {
+            font-size: 12px;
+        }
+    
+    .content h1 {
+        font-size: 36px;
+    }
+
+    .content h2 {
+        font-size: 18px;
+    }
+
+    .list {
+        margin-top: 5vh;
+    }
+
+    .sold-car {
+        min-width: auto;
+    }
+    .wrapper i {
+        height: 40px;
+        width: 40px;
+        font-size: 1rem;
+    }
+
+    .wrapper i#left {
+        left: 5px;
+    }
+
+    .wrapper i#right {
+        right: 5px;
+    }
+
+    .footer {
+        font-size: 12px;
+        padding-left: 10px;
+        margin-top: 100px; 
+    }
+    .navbar ul.navbar-links {
+        display: none;
+    }
+
+    .burger-menu {
+        display: block;
+    }
+
+    .content {
+        padding-top: 120px;
+    }
+}

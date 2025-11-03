@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <title>DiamondCut Motorcars</title>
+</head>
+<body>
+    <div class="background">
+        <div class="navbar">
+            <img src="../assets/Logo.png" alt="logo" class="logo">
+            <div class="burger-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <ul class="navbar-links">
+                <li><a href="#" id="home-link">Home</a></li>
+                <div class="dropdown">
+                    Cars
+                    <span class="left-icon"></span>
+                    <span class="right-icon"></span>
+                    <div class="items">
+                        <a href="#" style="--i:1" id="usedCars-link"><span></span>Used Cars</a>
+                        <a href="#" style="--i:2" id="newCars-link"><span></span>New Cars</a>
+                    </div>
+                </div>
+                <li><a href="#" id="showroom-link">Showroom</a></li>
+                <li><a href="#" id="aboutUs-link">About Us</a></li>
+                <li><a href="#" id="login-link">Login</a></li>
+            </ul>
+        </div>
+        <div class="content">
+            <h1>DiamondCut Motors</h1>
+            <h2>Money can't bring happiness? <br> Just buy a new car!</h2>
+        </div>
+    </div>
+
+
+    <div class="video-section active">
+        <div class="text-container">
+            <h1>#1 TOP TIER</h1>
+            <br>
+            <h2>The 911 GT3</h2>
+            <p>Fewer kilograms equals more agility and contact with the road is more important than ever. The 911 Carrera T is a commitment to purism. A conscious release for increased driving pleasure.</p>
+        </div>
+        <div class="video-container">
+            <video id="background-video2" autoplay loop muted playsinline class="background-video">
+                <source src="../assets/PorscheCover.mp4" type="video/mp4">
+            </video>
+            <button class="play-button yellow" onclick="togglePlayPause(this)">Play/Pause</button>
+        </div>
+        <div class="dots-container">
+            <div class="dot active" onclick="currentSlide(0)"></div>
+            <div class="dot" onclick="currentSlide(1)"></div>
+            <div class="dot" onclick="currentSlide(2)"></div>
+        </div>
+    </div>
+
+    <div class="video-section">
+        <div class="video-container">
+            <video id="background-video1" autoplay loop muted playsinline class="background-video">
+                <source src="../assets/Senna.mp4" type="video/mp4">
+            </video>
+            <button class="play-button yellow" onclick="togglePlayPause(this)">Play/Pause</button>
+        </div>
+        <div class="text-container right">
+            <h1>#2 TOP TIER</h1>
+            <br>
+            <h2>McLaren Senna</h2>
+            <p>McLaren Senna adalah hypercar yang dirancang untuk performa lintasan, dilengkapi mesin V8 twin-turbo 4.0 liter yang menghasilkan 800 PS. Mobil ini sangat ringan dengan sasis serat karbon, memberikan akselerasi luar biasa dan handling optimal.</p>
+        </div>
+        <div class="dots-container">
+            <div class="dot" onclick="currentSlide(0)"></div>
+            <div class="dot active" onclick="currentSlide(1)"></div>
+            <div class="dot" onclick="currentSlide(2)"></div>
+        </div>
+    </div>
+
+    <div class="video-section">
+        <div class="text-container">
+            <h1>#3 TOP TIER</h1>
+            <br>
+            <h2>Ferrari SF90 Spider</h2>
+            <p>Ferrari SF90 Spider adalah supercar plug-in hybrid yang menggabungkan mesin V8 dengan tiga motor listrik, menghasilkan total 1000 PS. Mobil ini menawarkan pengalaman berkendara terbuka dengan performa yang sangat tinggi.</p> 
+        </div>
+        <div class="video-container">
+            <video id="background-video2" autoplay loop muted playsinline class="background-video">
+                <source src="../assets/Spider.mp4" type="video/mp4">
+            </video>
+            <button class="play-button yellow" onclick="togglePlayPause(this)">Play/Pause</button>
+        </div>
+        <div class="dots-container">
+            <div class="dot" onclick="currentSlide(0)"></div>
+            <div class="dot" onclick="currentSlide(1)"></div>
+            <div class="dot active" onclick="currentSlide(2)"></div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <i id="left" class="fa-solid fa-angle-left"></i>
+        <ul class="list">
+            <li class="sold-car">
+                <div class="images">
+                    <img src="../assets/GT3.png" alt="Porsche 911 GT3RS" draggable="false">
+                    <div class="title">
+                        <h1>Porsche 911 GT3RS</h1>
+                        <h2>$ 223,800</h2>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div class="lc">
+                        <p>Power[kW] / Power[PS]</p>
+                        <p>Top speed</p>
+                        <p>Acceleration 0 - 100 km/h</p>
+                    </div>
+                    <div class="rc">
+                        <p>386kW / 525PS</p>
+                        <p>296 km/h</p>
+                        <p>3.2 s</p>
+                    </div>
+                </div>
+            </li>
+            <li class="sold-car">
+                <div class="images">
+                    <img src="../assets/GTR.png" alt="Nissan GTR R35" draggable="false">
+                    <div class="title">
+                        <h1>Nissan GTR R35</h1>
+                        <h2>$ 223,800</h2>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div class="lc">
+                        <p>Power[kW] / Power[PS]</p>
+                        <p>Top speed</p>
+                        <p>Acceleration 0 - 100 km/h</p>
+                    </div>
+                    <div class="rc">
+                        <p>419kW / 570PS</p>
+                        <p>315 km/h</p>
+                        <p>2.7 s</p>
+                    </div>
+                </div>
+            </li>
+            <li class="sold-car">
+                <div class="images">
+                    <img src="../assets/SF90.png" alt="Ferrari SF90 Spider" draggable="false">
+                    <div class="title">
+                        <h1>Ferrari SF90 Spider</h1>
+                        <h2>$ 511,250</h2>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div class="lc">
+                        <p>Power[kW] / Power[PS]</p>
+                        <p>Top speed</p>
+                        <p>Acceleration 0 - 100 km/h</p>
+                    </div>
+                    <div class="rc">
+                        <p>735kW / 1000PS</p>
+                        <p>340 km/h</p>
+                        <p>2.5 s</p>
+                    </div>
+                </div>
+            </li>
+            <li class="sold-car">
+                <div class="images">
+                    <img src="../assets/R8.png" alt="Audi R8" draggable="false">
+                    <div class="title">
+                        <h1>Audi R8</h1>
+                        <h2>$ 148,700</h2>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div class="lc">
+                        <p>Power[kW] / Power[PS]</p>
+                        <p>Top speed</p>
+                        <p>Acceleration 0 - 100 km/h</p>
+                    </div>
+                    <div class="rc">
+                        <p>449kW / 610PS</p>
+                        <p>330 km/h</p>
+                        <p>3.2 s</p>
+                    </div>
+                </div>
+            </li>
+            <li class="sold-car">
+                <div class="images">
+                    <img src="../assets/STO.png" alt="Lamborghini Huracan STO" draggable="false">
+                    <div class="title">
+                        <h1>Lamborghini Huracan STO</h1>
+                        <h2>$ 327,838</h2>
+                    </div>
+                </div>
+                <div class="detail">
+                    <div class="lc">
+                        <p>Power[kW] / Power[PS]</p>
+                        <p>Top speed</p>
+                        <p>Acceleration 0 - 100 km/h</p>
+                    </div>
+                    <div class="rc">
+                        <p>470kW / 640PS</p>
+                        <p>310 km/h</p>
+                        <p>3.0 s</p>
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <i id="right" class="fa-solid fa-angle-right"></i>
+    </div>
+    <div class="footer">
+        <p>© 2024 DiamondCut Motor | Designed by Jeisen Endrian</p>
+    </div>
+</body>
+<script src="../JS/script.js"></script>
+</html>
